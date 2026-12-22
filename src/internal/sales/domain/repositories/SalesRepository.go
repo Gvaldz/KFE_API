@@ -1,5 +1,7 @@
 package repositories
 
-type ISale interface {
+import "kfe/src/internal/sales/domain/entities"
 
+type ISale interface {
+	Create(items []entities.CreateSaleItem) (entities.Sale, error)
 }

@@ -1,14 +1,16 @@
 package server
 
 import (
-	productRouters "kfe/src/internal/products/infrastructure/routes"
+	productRoutes "kfe/src/internal/products/infrastructure/routes"
+	saleRoutes "kfe/src/internal/sales/infrastructure/routes"
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 )
 
 func Run(
-	productRoutes *productRouters.ProductRoutes,
+	productRoutes *productRoutes.ProductRoutes,
+	saleRoutes *saleRoutes.SaleRoutes,
 ) {
 	r := gin.Default()
 	r.Static("/uploads", "./uploads")
@@ -21,6 +23,7 @@ func Run(
 	}))
 
 	productRoutes.AttachRoutes(r)
+	saleRoutes.AttachRoutes(r)
 
 	r.Run(":8080")
 }
