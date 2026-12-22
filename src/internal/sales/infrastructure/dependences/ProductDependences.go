@@ -23,13 +23,15 @@ func (d *SaleDependencies) GetRoutes() *routes.SaleRoutes {
 
 	createSaleUseCase := application.NewCreateSaleUseCase(saleRepo)
 	getAllSalesUseCase := application.NewGetAllSalesUseCase(saleRepo)
+	getSaleByIDUseCase := application.NewGetSaleByIDUseCase(saleRepo)
 
 	createSaleController := controllers.NewCreateSaleController(createSaleUseCase)
 	getAllSalesController := controllers.NewGetAllSalesController(getAllSalesUseCase)
-
+    getSaleByIDController := controllers.NewGetSaleByIDController(getSaleByIDUseCase)
 
 	return routes.NewSaleRoutes(
 		createSaleController,
 		getAllSalesController,
+		getSaleByIDController,
 	)
 }

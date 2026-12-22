@@ -97,3 +97,34 @@ func (r *SaleRepo) GetAll() ([]entities.Sale, error) {
 	}
 	return sales, nil
 }
+
+func (r *SaleRepo) GetByID(id int32) (entities.Sale, error) {
+	var s entities.Sale
+	err := r.db.QueryRow("SELECT id, sale_date, total FROM sales WHERE id = ?", id).
+		Scan(&s.ID, &s.SaleDate, &s.Total)
+	if err != nil {
+		return s, fmt.Errorf("venta no encontrada: %w", err)
+	}
+
+	queryDetails := `
+		SELECT sd.id, sd.sale_id, sd.product_id, p.name, sd.quantity, sd.unit_price, sd.subtotal
+		FROM sale_details sd
+		INNER JOIN products p ON sd.product_id = p.id
+		WHERE sd.sale_id = ?
+	`
+	rows, err := r.db.Query(queryDetails, id)
+	if err != nil {
+		return s, fmt.Errorf("error al obtener detalles de la venta: %w", err)
+	}
+	defer rows.Close()
+
+	for rows.Next() {
+		var d entities.SaleDetail
+		if err := rows.Scan(&d.ID, &d.SaleID, &d.ProductID, &d.ProductName, &d.Quantity, &d.UnitPrice, &d.Subtotal); err != nil {
+			return s, fmt.Errorf("error al escanear detalle: %w", err)
+		}
+		s.Details = append(s.Details, d)
+	}
+
+	return s, nil
+}
