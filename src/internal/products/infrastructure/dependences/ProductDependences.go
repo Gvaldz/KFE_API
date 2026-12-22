@@ -30,7 +30,7 @@ func (d *ProductDependencies) GetRoutes() *routes.ProductRoutes {
 	createProductController := controllers.NewCreateProductController(createProductUseCase)
 	getAllProductsController := controllers.NewGetAllProductsController(getAllProductsUseCase)
 	getProductByIDController := controllers.NewGetProductByIDController(getProductByIDUseCase)
-	updateProductController := controllers.NewUpdateProductController(updateProductUseCase)
+	updateProductController := controllers.NewUpdateProductController(updateProductUseCase, getProductByIDUseCase)
 	deleteProductController := controllers.NewDeleteProductController(deleteProductUseCase)
 
 	return routes.NewProductRoutes(
