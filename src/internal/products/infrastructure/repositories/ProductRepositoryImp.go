@@ -65,6 +65,26 @@ func (r *ProductRepositoryImpl) GetByID(id int32) (entities.Product, error) {
 	return p, nil
 }
 
+func (r *ProductRepositoryImpl) GetByCategory(id int32) ([]entities.Product, error) {
+	query := "SELECT id, category_id, name, description, price, COALESCE(image_url, ''), created_at FROM products WHERE category_id = ?"
+	rows, err := r.db.Query(query, id)
+	if err != nil {
+		return nil, fmt.Errorf("error al obtener productos: %w", err)
+	}
+	defer rows.Close()
+
+	var products []entities.Product
+	for rows.Next() {
+		var p entities.Product
+		if err := rows.Scan(&p.ID, &p.CategoryID, &p.Name, &p.Description, &p.Price, &p.ImageURL, &p.CreatedAt); err != nil {
+			return nil, fmt.Errorf("error al escanear producto: %w", err)
+		}
+		products = append(products, p)
+	}
+	return products, nil
+}
+
+
 func (r *ProductRepositoryImpl) Delete(id int32) error {
 	query := "DELETE FROM products WHERE id = ?"
 	result, err := r.db.Exec(query, id)

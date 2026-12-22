@@ -8,4 +8,5 @@ type IProduct interface {
 	GetByID(id int32) (entities.Product, error)
 	Update(product entities.Product) error
 	Delete(id int32) error
+	GetByCategory(categoryID int32) ([]entities.Product, error)
 }

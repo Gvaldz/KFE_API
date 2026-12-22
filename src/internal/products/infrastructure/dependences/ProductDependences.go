@@ -24,12 +24,14 @@ func (d *ProductDependencies) GetRoutes() *routes.ProductRoutes {
 	createProductUseCase := application.NewCreateProductUseCase(productRepo)
 	getAllProductsUseCase := application.NewGetAllProductsUseCase(productRepo)
 	getProductByIDUseCase := application.NewGetProductByIDUseCase(productRepo)
+	getProductsByCategoryUseCase := application.NewGetProductByCategoryUseCase(productRepo)
 	updateProductUseCase := application.NewUpdateProductUseCase(productRepo)
 	deleteProductUseCase := application.NewDeleteProductUseCase(productRepo)
 
 	createProductController := controllers.NewCreateProductController(createProductUseCase)
 	getAllProductsController := controllers.NewGetAllProductsController(getAllProductsUseCase)
 	getProductByIDController := controllers.NewGetProductByIDController(getProductByIDUseCase)
+	getProductsByCategoryController := controllers.NewGetProductByCategoryController(getProductsByCategoryUseCase)
 	updateProductController := controllers.NewUpdateProductController(updateProductUseCase, getProductByIDUseCase)
 	deleteProductController := controllers.NewDeleteProductController(deleteProductUseCase)
 
@@ -37,6 +39,7 @@ func (d *ProductDependencies) GetRoutes() *routes.ProductRoutes {
 		createProductController,
 		getAllProductsController,
 		getProductByIDController,
+		getProductsByCategoryController,
 		updateProductController,
 		deleteProductController,
 	)
