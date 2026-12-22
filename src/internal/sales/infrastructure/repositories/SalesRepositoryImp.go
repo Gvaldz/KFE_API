@@ -46,7 +46,6 @@ func (r *SaleRepo) Create(items []entities.CreateSaleItem) (entities.Sale, error
 		})
 	}
 
-	// 2. Insertar cabecera en sales
 	res, err := tx.Exec("INSERT INTO sales (total) VALUES (?)", total)
 	if err != nil {
 		return sale, fmt.Errorf("error al registrar venta: %w", err)
@@ -56,7 +55,6 @@ func (r *SaleRepo) Create(items []entities.CreateSaleItem) (entities.Sale, error
 		return sale, fmt.Errorf("error al obtener id de la venta: %w", err)
 	}
 
-	// 3. Insertar cada producto en sale_details
 	for i := range details {
 		details[i].SaleID = int32(saleID)
 		resDetail, err := tx.Exec(
@@ -78,4 +76,24 @@ func (r *SaleRepo) Create(items []entities.CreateSaleItem) (entities.Sale, error
 	sale.Total = total
 	sale.Details = details
 	return sale, nil
+}
+
+
+func (r *SaleRepo) GetAll() ([]entities.Sale, error) {
+	query := "SELECT id, sale_date, total FROM sales ORDER BY sale_date DESC"
+	rows, err := r.db.Query(query)
+	if err != nil {
+		return nil, fmt.Errorf("error al obtener ventas: %w", err)
+	}
+	defer rows.Close()
+
+	var sales []entities.Sale
+	for rows.Next() {
+		var s entities.Sale
+		if err := rows.Scan(&s.ID, &s.SaleDate, &s.Total); err != nil {
+			return nil, fmt.Errorf("error al escanear venta: %w", err)
+		}
+		sales = append(sales, s)
+	}
+	return sales, nil
 }

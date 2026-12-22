@@ -2,25 +2,28 @@ package routers
 
 import (
 	"kfe/src/internal/sales/infrastructure/controllers"
-
 	"github.com/gin-gonic/gin"
 )
 
 type SaleRoutes struct {
-	createController  *controllers.CreateSaleController
+	createSaleController  *controllers.CreateSaleController
+	getAllSalesController *controllers.GetAllSalesController
 }
 
 func NewSaleRoutes(
 	create *controllers.CreateSaleController,
+	getAll *controllers.GetAllSalesController,
 ) *SaleRoutes {
 	return &SaleRoutes{
-		createController:  create,
+		createSaleController:  create,
+		getAllSalesController: getAll,
 	}
 }
 
 func (r *SaleRoutes) AttachRoutes(router *gin.Engine) {
 	saleGroup := router.Group("/sales")
 	{
-		saleGroup.POST("", r.createController.Create)
+		saleGroup.POST("", r.createSaleController.Create)
+		saleGroup.GET("", r.getAllSalesController.GetAll)
 	}
 }

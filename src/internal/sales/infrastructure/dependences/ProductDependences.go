@@ -22,11 +22,14 @@ func (d *SaleDependencies) GetRoutes() *routes.SaleRoutes {
 	saleRepo := repositories.NewSaleRepo(d.DB)
 
 	createSaleUseCase := application.NewCreateSaleUseCase(saleRepo)
+	getAllSalesUseCase := application.NewGetAllSalesUseCase(saleRepo)
 
 	createSaleController := controllers.NewCreateSaleController(createSaleUseCase)
+	getAllSalesController := controllers.NewGetAllSalesController(getAllSalesUseCase)
 
 
 	return routes.NewSaleRoutes(
 		createSaleController,
+		getAllSalesController,
 	)
 }
